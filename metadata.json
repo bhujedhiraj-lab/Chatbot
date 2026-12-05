@@ -1,0 +1,6 @@
+{
+  "name": "Nuvex AI",
+  "description": "Nuvex AI is an advanced personal AI assistant powered by Groq with streaming chat, vision analysis, voice interaction, and local conversation history.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

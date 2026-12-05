@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { getHealth, getModels, streamChat } from '../controllers/chatController';
+import { apiRateLimiter, chatRateLimiter } from '../middleware/rateLimiter';
+import { validateChatRequest } from '../middleware/validateRequest';
+
+const router = Router();
+
+router.get('/health', apiRateLimiter, getHealth);
+router.get('/models', apiRateLimiter, getModels);
+router.post('/chat/stream', chatRateLimiter, validateChatRequest, streamChat);
+
+export default router;
