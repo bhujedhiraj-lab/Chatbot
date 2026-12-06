@@ -5,8 +5,8 @@ import {
   type GroqModelInfo,
   isExcludedNonChatModel,
   isVisionCapableModel,
-} from '../config/models';
-import type { IncomingChatMessage } from '../middleware/validateRequest';
+} from '../config/models.ts';
+import type { IncomingChatMessage } from '../middleware/validateRequest.ts';
 
 function getGroqClient(): Groq {
   const apiKey = process.env.GROQ_API_KEY?.trim();
