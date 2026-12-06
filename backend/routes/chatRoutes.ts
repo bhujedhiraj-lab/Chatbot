@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getHealth, getModels, streamChat } from '../controllers/chatController';
+import { getHealth, getModels, streamChat } from '../controllers/chatController.ts';
 import { apiRateLimiter, chatRateLimiter } from '../middleware/rateLimiter';
 import { validateChatRequest } from '../middleware/validateRequest';
 

@@ -1,11 +1,11 @@
 import type { Request, Response } from 'express';
-import type { ValidatedChatBody } from '../middleware/validateRequest';
+import type { ValidatedChatBody } from '../middleware/validateRequest.ts';
 import {
   isGroqConfigured,
   listAvailableModels,
   mapGroqError,
   streamChatCompletion,
-} from '../services/groqService';
+} from '../services/groqService.ts';
 
 export function getHealth(_req: Request, res: Response): void {
   res.json({
