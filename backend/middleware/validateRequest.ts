@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { isVisionCapableModel } from '../config/models';
+import { isVisionCapableModel } from '../config/models.ts';
 
 export interface TextContentPart {
   type: 'text';
