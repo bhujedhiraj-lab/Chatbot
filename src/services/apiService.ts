@@ -1,4 +1,7 @@
+
 import type { ChatMessage, GroqModelInfo } from '../types/chat';
+
+const API_BASE_URL = 'https://nuvex-ai-backend.onrender.com';
 
 export interface ModelsResponse {
   models: GroqModelInfo[];
@@ -7,10 +10,12 @@ export interface ModelsResponse {
 }
 
 export async function fetchAvailableModels(): Promise<ModelsResponse> {
-  const res = await fetch('/api/models');
+  const res = await fetch(`${API_BASE_URL}/api/models`);
+
   if (!res.ok) {
     throw new Error('Failed to load available Groq models from server.');
   }
+
   return (await res.json()) as ModelsResponse;
 }
 
@@ -67,7 +72,7 @@ export async function streamChatCompletion({
   signal,
   onToken,
 }: StreamChatParams): Promise<void> {
-  const response = await fetch('/api/chat/stream', {
+  const response = await fetch(`${API_BASE_URL}/api/chat/stream`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -83,6 +88,7 @@ export async function streamChatCompletion({
 
   if (!response.ok) {
     let errorMessage = `Request failed (${response.status})`;
+
     try {
       const errData = (await response.json()) as { error?: string };
       if (errData?.error) {
@@ -91,10 +97,12 @@ export async function streamChatCompletion({
     } catch {
       // Ignore JSON parse fallback
     }
+
     throw new Error(errorMessage);
   }
 
   const reader = response.body?.getReader();
+
   if (!reader) {
     throw new Error('Streaming response body is unavailable in this browser.');
   }
@@ -113,6 +121,7 @@ export async function streamChatCompletion({
     for (const line of lines) {
       const trimmed = line.trim();
       if (!trimmed.startsWith('data:')) continue;
+
       const jsonStr = trimmed.slice(5).trim();
       if (!jsonStr) continue;
 
