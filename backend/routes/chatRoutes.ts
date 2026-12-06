@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { getHealth, getModels, streamChat } from '../controllers/chatController.ts';
-import { apiRateLimiter, chatRateLimiter } from '../middleware/rateLimiter';
-import { validateChatRequest } from '../middleware/validateRequest';
+import { apiRateLimiter, chatRateLimiter } from '../middleware/rateLimiter.ts';
+import { validateChatRequest } from '../middleware/validateRequest.ts';
 
 const router = Router();
 
